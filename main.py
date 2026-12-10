@@ -13,7 +13,7 @@ EXCUSE = "My GPS sent me to a lake, and I was too polite to argue with it."
 
 
 def main() -> int:
-    if not EXCUSE or len(EXCUSE) > 200:
+    if not EXCUSE or len(EXCUSE) > 200 or "\n" in EXCUSE:
         return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd()
     os.makedirs(out_dir, exist_ok=True)
